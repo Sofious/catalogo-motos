@@ -11,12 +11,14 @@ class PartController extends Controller
     public function index()
     {
         $repuestos = Part::with('categoria', 'marcas')->get();
+
         return view('repuesto.index', compact('repuestos'));
     }
 
     public function create()
     {
         $categorias = Category::orderBy('nombre')->get();
+
         return view('repuesto.create', compact('categorias'));
     }
 
@@ -34,12 +36,15 @@ class PartController extends Controller
 
         Part::create($datos);
 
-        return redirect()->route('repuesto.index');
+        return redirect()
+            ->route('repuesto.index')
+            ->with('success', 'Repuesto creado correctamente.');
     }
 
     public function show($id)
     {
         $repuesto = Part::with('categoria', 'marcas')->findOrFail($id);
+
         return view('repuesto.details', compact('repuesto'));
     }
 
@@ -47,6 +52,7 @@ class PartController extends Controller
     {
         $repuesto = Part::findOrFail($id);
         $categorias = Category::orderBy('nombre')->get();
+
         return view('repuesto.edit', compact('repuesto', 'categorias'));
     }
 
@@ -58,23 +64,30 @@ class PartController extends Controller
             'precio' => 'nullable|numeric|min:0',
             'precio_compra' => 'nullable|numeric|min:0',
             'cantidad' => 'nullable|integer|min:0',
+            'foto' => 'nullable|string|max:255',
             'categoria_id' => 'required|exists:categories,id',
         ]);
 
         Part::findOrFail($id)->update($datos);
 
-        return redirect()->route('repuesto.index');
+        return redirect()
+            ->route('repuesto.index')
+            ->with('success', 'Repuesto actualizado correctamente.');
     }
 
     public function eliminar($id)
     {
         $repuesto = Part::with('categoria')->findOrFail($id);
+
         return view('repuesto.eliminar', compact('repuesto'));
     }
 
     public function destroy($id)
     {
         Part::findOrFail($id)->delete();
-        return redirect()->route('repuesto.index');
+
+        return redirect()
+            ->route('repuesto.index')
+            ->with('success', 'Repuesto eliminado correctamente.');
     }
 }
