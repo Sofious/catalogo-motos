@@ -15,7 +15,10 @@
                 @if ($repuesto->foto)
                     <img src="{{ $repuesto->foto }}" alt="{{ $repuesto->nombre }}">
                 @else
-                    <div class="placeholder-img"><i class="bi bi-gear"></i></div>
+                    <div class="placeholder-img">
+                        <i class="bi bi-gear"></i>
+                        <span>Sin foto</span>
+                    </div>
                 @endif
             </div>
 

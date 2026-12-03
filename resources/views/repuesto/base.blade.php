@@ -285,11 +285,22 @@
             width: 100%;
             height: 100%;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            color: #333;
+            gap: .5rem;
+            color: #3a3a3a;
             font-size: 2.2rem;
-            background: var(--cm-hueco);
+            background:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, .014) 0 2px, transparent 2px 9px),
+                var(--cm-hueco);
+        }
+
+        .placeholder-img span {
+            font-size: .68rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: #454545;
         }
 
         /* Etiqueta de estado sobria: sin píldora, con barra lateral */

@@ -89,7 +89,24 @@
                         @if ($repuesto->foto)
                             <img src="{{ $repuesto->foto }}" alt="{{ $repuesto->nombre }}" loading="lazy">
                         @else
-                            <div class="placeholder-img"><i class="bi bi-gear"></i></div>
+                            @php
+                                $catClave = \Illuminate\Support\Str::lower($repuesto->categoria->nombre ?? '');
+                                $iconoCat = match (true) {
+                                    str_contains($catClave, 'freno') => 'bi-disc',
+                                    str_contains($catClave, 'motor') => 'bi-gear-wide-connected',
+                                    str_contains($catClave, 'eléctric'), str_contains($catClave, 'electric') => 'bi-lightning-charge',
+                                    str_contains($catClave, 'suspens') => 'bi-arrows-expand',
+                                    str_contains($catClave, 'transmis') => 'bi-link-45deg',
+                                    str_contains($catClave, 'protecc') => 'bi-shield-check',
+                                    str_contains($catClave, 'slider'), str_contains($catClave, 'defensa') => 'bi-shield',
+                                    str_contains($catClave, 'estétic'), str_contains($catClave, 'estetic') => 'bi-brush',
+                                    default => 'bi-box-seam',
+                                };
+                            @endphp
+                            <div class="placeholder-img">
+                                <i class="bi {{ $iconoCat }}"></i>
+                                <span>Sin foto</span>
+                            </div>
                         @endif
 
                         @if ($repuesto->disponible)
