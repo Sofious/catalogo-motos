@@ -7,11 +7,13 @@
         <a href="{{ route('repuesto.index') }}" class="small text-decoration-none text-muted">
             <i class="bi bi-arrow-left me-1"></i> Volver al catálogo
         </a>
-        <h1 class="h3 fw-bold mb-1 mt-1">Nuevo repuesto</h1>
-        <p class="text-muted mb-0">Completa la información para agregar un repuesto al catálogo.</p>
+        <div class="mt-3">
+            <h1 class="page-title mb-1">Nuevo repuesto</h1>
+            <p class="text-muted mb-0">Completa la información para agregar un repuesto al catálogo.</p>
+        </div>
     </div>
 
-    <div class="card card-cm border-0">
+    <div class="card card-cm">
         <div class="card-body p-4 p-md-5">
             @if ($errors->any())
                 <div class="alert alert-danger" role="alert">

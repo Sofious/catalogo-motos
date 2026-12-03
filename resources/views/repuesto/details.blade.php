@@ -9,7 +9,7 @@
         </a>
     </div>
 
-    <div class="card card-cm border-0 overflow-hidden mb-4">
+    <div class="card card-cm overflow-hidden mb-4">
         <div class="row g-0">
             <div class="col-md-5 detail-media">
                 @if ($repuesto->foto)
@@ -24,9 +24,9 @@
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                         <span class="cat-badge">{{ $repuesto->categoria->nombre ?? 'Sin categoría' }}</span>
                         @if ($repuesto->disponible)
-                            <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Disponible</span>
+                            <span class="estado-badge estado-linea estado-disp"><i class="bi bi-check-circle me-1"></i>Disponible</span>
                         @else
-                            <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i>Agotado</span>
+                            <span class="estado-badge estado-linea estado-agotado"><i class="bi bi-x-circle me-1"></i>Agotado</span>
                         @endif
                         <span class="text-muted small ms-auto">Código #{{ str_pad((string) $repuesto->id, 3, '0', STR_PAD_LEFT) }}</span>
                     </div>
@@ -81,9 +81,9 @@
         </div>
     </div>
 
-    <div class="card card-cm border-0">
+    <div class="card card-cm">
         <div class="card-body p-4">
-            <h2 class="h5 fw-bold mb-3"><i class="bi bi-motorcycle me-2 text-danger"></i>Motos compatibles</h2>
+            <h2 class="h5 fw-bold mb-3"><i class="bi bi-motorcycle me-2 text-oro"></i>Motos compatibles</h2>
 
             @if ($repuesto->marcas->isEmpty())
                 <p class="text-muted mb-0">Este repuesto no tiene motos asignadas.</p>

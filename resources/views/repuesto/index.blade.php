@@ -9,39 +9,26 @@
         $categorias = $repuestos->pluck('categoria.nombre')->filter()->unique()->sort()->values();
     @endphp
 
-    <section class="hero-cm rounded-4 p-4 p-md-5 mb-4">
-        <div class="row align-items-center g-4">
-            <div class="col-lg-7">
-                <span class="badge hero-badge mb-3">
-                    <i class="bi bi-lightning-charge-fill me-1"></i> Catálogo en línea
-                </span>
-                <h1 class="display-6 fw-bold text-white mb-2">Repuestos y accesorios para tu moto</h1>
-                <p class="text-white-50 mb-0">
-                    Encuentra piezas, protectores y accesorios por categoría y moto compatible.
-                    Consulta precio y disponibilidad al instante.
-                </p>
+    <section class="hero-cm">
+        <span class="hero-rule"></span>
+        <h1 class="hero-title text-white mb-3">Repuestos y accesorios para tu moto</h1>
+        <p class="hero-lead mb-0">
+            Piezas, protectores y accesorios por categoría y moto compatible.
+            Precio y disponibilidad a la vista.
+        </p>
+
+        <div class="hero-stats">
+            <div class="stat-inline">
+                <span class="num">{{ $total }}</span>
+                <span class="lbl">Repuestos</span>
             </div>
-            <div class="col-lg-5">
-                <div class="row g-2">
-                    <div class="col-4">
-                        <div class="stat-card">
-                            <div class="stat-number">{{ $total }}</div>
-                            <div class="stat-label">Repuestos</div>
-                        </div>
-                    </div>
-                    <div class="col-4">
-                        <div class="stat-card">
-                            <div class="stat-number">{{ $disponibles }}</div>
-                            <div class="stat-label">Disponibles</div>
-                        </div>
-                    </div>
-                    <div class="col-4">
-                        <div class="stat-card">
-                            <div class="stat-number">{{ $categorias->count() }}</div>
-                            <div class="stat-label">Categorías</div>
-                        </div>
-                    </div>
-                </div>
+            <div class="stat-inline">
+                <span class="num num-cian">{{ $disponibles }}</span>
+                <span class="lbl">Disponibles</span>
+            </div>
+            <div class="stat-inline">
+                <span class="num num-blanco">{{ $categorias->count() }}</span>
+                <span class="lbl">Categorías</span>
             </div>
         </div>
     </section>
@@ -82,11 +69,11 @@
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <p class="text-muted small mb-0">
-            Mostrando <span id="contadorResultados" class="fw-bold text-dark">{{ $total }}</span>
+            Mostrando <span id="contadorResultados" class="fw-bold text-oro">{{ $total }}</span>
             de {{ $total }} repuestos
         </p>
         @guest
-            <span class="badge bg-light text-dark border">
+            <span class="badge badge-neutro">
                 <i class="bi bi-eye me-1"></i> Vista pública
             </span>
         @endguest
@@ -106,19 +93,19 @@
                         @endif
 
                         @if ($repuesto->disponible)
-                            <span class="badge bg-success estado-badge"><i class="bi bi-check-circle me-1"></i>Disponible</span>
+                            <span class="estado-badge estado-disp"><i class="bi bi-check-circle me-1"></i>Disponible</span>
                         @else
-                            <span class="badge bg-danger estado-badge"><i class="bi bi-x-circle me-1"></i>Agotado</span>
+                            <span class="estado-badge estado-agotado"><i class="bi bi-x-circle me-1"></i>Agotado</span>
                         @endif
                     </div>
 
                     <div class="card-body d-flex flex-column p-3">
                         <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
                             <span class="cat-badge">{{ $repuesto->categoria->nombre ?? 'Sin categoría' }}</span>
-                            <span class="text-muted small">#{{ str_pad((string) $repuesto->id, 3, '0', STR_PAD_LEFT) }}</span>
+                            <span class="code-cm">#{{ str_pad((string) $repuesto->id, 3, '0', STR_PAD_LEFT) }}</span>
                         </div>
 
-                        <h2 class="h6 fw-bold mt-1 mb-1">{{ $repuesto->nombre }}</h2>
+                        <h2 class="card-title-cm mt-1 mb-1">{{ $repuesto->nombre }}</h2>
                         <p class="text-muted small card-desc mb-2">
                             {{ $repuesto->descripcion ?: 'Sin descripción registrada.' }}
                         </p>

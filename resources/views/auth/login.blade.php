@@ -5,12 +5,11 @@
 @section('contenido')
     <div class="row justify-content-center py-3 py-md-5">
         <div class="col-12 col-md-8 col-lg-5 col-xl-4">
-            <div class="card card-cm border-0 login-card shadow-sm">
+            <div class="card card-cm login-card">
                 <div class="card-body p-4 p-md-5">
-                    <div class="text-center mb-4">
-                        <span class="brand-icon login-brand mx-auto mb-3"><i class="bi bi-shield-lock"></i></span>
-                        <h1 class="h4 fw-bold mb-1">Iniciar sesión</h1>
-                        <p class="text-muted small mb-0">Accede para administrar el catálogo de repuestos.</p>
+                    <div class="mb-4">
+                        <h1 class="login-title mb-1">Iniciar sesión</h1>
+                        <p class="text-muted small mb-0">Acceso para administrar el catálogo de repuestos.</p>
                     </div>
 
                     @if ($errors->any())

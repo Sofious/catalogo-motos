@@ -5,10 +5,9 @@
 @section('contenido')
     <div class="row justify-content-center">
         <div class="col-12 col-md-8 col-lg-6">
-            <div class="card card-cm border-0 border-top border-danger border-4">
+            <div class="card card-cm border-0 confirm-card">
                 <div class="card-body p-4 p-md-5 text-center">
-                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger-subtle text-danger mb-3"
-                          style="width: 64px; height: 64px; font-size: 1.7rem;">
+                    <span class="confirm-icon mb-3">
                         <i class="bi bi-trash"></i>
                     </span>
 
