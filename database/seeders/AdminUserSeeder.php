@@ -17,9 +17,9 @@ class AdminUserSeeder extends Seeder
      */
     public function run(): void
     {
-        $email = env('ADMIN_EMAIL', 'admin@catalogo.test');
-        $password = env('ADMIN_PASSWORD', 'Cambiar123');
-        $name = env('ADMIN_NAME', 'Administrador');
+        $email = env('ADMIN_EMAIL', 'usuariounicah@unicah.edu');
+        $password = env('ADMIN_PASSWORD', 'unicah');
+        $name = env('ADMIN_NAME', 'Usuario UNICAH');
 
         $usuario = User::firstOrNew(['email' => $email]);
 
