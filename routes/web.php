@@ -26,6 +26,16 @@ Route::get('/diag', function () {
         'ext_pdo_mysql' => extension_loaded('pdo_mysql'),
         'ext_mbstring' => extension_loaded('mbstring'),
         'ext_fileinfo' => extension_loaded('fileinfo'),
+        'deploy_commit' => substr((string) env('VERCEL_GIT_COMMIT_SHA'), 0, 7),
+        'deploy_url' => env('VERCEL_URL'),
+        'config_cached' => app()->configurationIsCached(),
+        'db_user' => config('database.connections.mysql.username'),
+        'db_host' => config('database.connections.mysql.host'),
+        'db_port' => config('database.connections.mysql.port'),
+        'db_name' => config('database.connections.mysql.database'),
+        'db_pass_len' => strlen((string) config('database.connections.mysql.password')),
+        'db_pass_sha12' => substr(hash('sha256', (string) config('database.connections.mysql.password')), 0, 12),
+        'db_pass_has_edge_space' => (string) config('database.connections.mysql.password') !== trim((string) config('database.connections.mysql.password')),
     ];
 
     try {
