@@ -8,6 +8,59 @@ Route::get('/', function () {
     return redirect()->route('repuesto.index');
 });
 
+// TEMPORAL: diagnóstico de producción, borrar cuando se resuelva.
+Route::get('/diag', function () {
+    $out = [
+        'php' => PHP_VERSION,
+        'laravel' => app()->version(),
+        'app_env' => app()->environment(),
+        'app_debug' => config('app.debug'),
+        'app_key_set' => filled(config('app.key')),
+        'app_url' => config('app.url'),
+        'session_driver' => config('session.driver'),
+        'cache_store' => config('cache.default'),
+        'view_compiled' => config('view.compiled'),
+        'view_compiled_writable' => @is_writable(config('view.compiled')),
+        'storage_writable' => @is_writable(storage_path('framework')),
+        'ext_intl' => extension_loaded('intl'),
+        'ext_pdo_mysql' => extension_loaded('pdo_mysql'),
+        'ext_mbstring' => extension_loaded('mbstring'),
+        'ext_fileinfo' => extension_loaded('fileinfo'),
+    ];
+
+    try {
+        \DB::connection()->getPdo();
+        $out['db'] = 'ok';
+        $out['tables'] = count(\DB::select('show tables'));
+        $out['repuestos'] = \App\Models\Part::count();
+    } catch (\Throwable $e) {
+        $out['db_error'] = get_class($e).': '.$e->getMessage();
+    }
+
+    try {
+        session(['diag' => 1]);
+        $out['session_ok'] = session('diag') === 1;
+    } catch (\Throwable $e) {
+        $out['session_error'] = get_class($e).': '.$e->getMessage();
+    }
+
+    $vistas = [
+        'repuesto.index' => fn () => app(PartController::class)->index()->render(),
+        'auth.login' => fn () => view('auth.login')->render(),
+    ];
+
+    foreach ($vistas as $nombre => $render) {
+        try {
+            $render();
+            $out[$nombre] = 'ok';
+        } catch (\Throwable $e) {
+            $out[$nombre.'_error'] = get_class($e).': '.$e->getMessage().' @ '.basename($e->getFile()).':'.$e->getLine();
+        }
+    }
+
+    return response()->json($out, 200, [], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+});
+
 // Catálogo público
 Route::get('/repuesto', [PartController::class, 'index'])->name('repuesto.index');
 
