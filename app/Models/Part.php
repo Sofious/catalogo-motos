@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\CatalogoImagenes;
 use Illuminate\Database\Eloquent\Model;
 
 class Part extends Model
@@ -37,6 +38,11 @@ class Part extends Model
             && $this->cantidad > 0
             && $this->precio !== null
             && $this->precio_compra !== null;
+    }
+
+    public function getImagenAttribute(): ?string
+    {
+        return $this->foto ?: CatalogoImagenes::para($this->nombre);
     }
 
     public function categoria()

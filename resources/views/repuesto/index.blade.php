@@ -35,20 +35,31 @@
 
     <div class="filters-bar mb-4">
         <div class="row g-2 align-items-center">
-            <div class="col-12 col-lg-6">
+            <div class="col-12 col-lg-4">
                 <div class="input-group">
                     <span class="input-group-text"><i class="bi bi-search"></i></span>
                     <input type="search" id="buscador" class="form-control" placeholder="Buscar repuesto por nombre..."
                            autocomplete="off" aria-label="Buscar repuesto">
                 </div>
             </div>
-            <div class="col-12 col-lg-4">
+            <div class="col-12 col-lg-3">
                 <div class="input-group">
                     <span class="input-group-text"><i class="bi bi-tags"></i></span>
                     <select id="filtroCategoria" class="form-select" aria-label="Filtrar por categoría">
                         <option value="">Todas las categorías</option>
                         @foreach ($categorias as $categoria)
                             <option value="{{ \Illuminate\Support\Str::lower($categoria) }}">{{ $categoria }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="col-12 col-lg-3">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-motorcycle"></i></span>
+                    <select id="filtroMoto" class="form-select" aria-label="Filtrar por moto">
+                        <option value="">Todas las motos</option>
+                        @foreach ($motosCompatibles as $moto)
+                            <option value="{{ \Illuminate\Support\Str::lower($moto) }}">{{ $moto }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -83,11 +94,12 @@
         @forelse ($repuestos as $repuesto)
             <div class="col-12 col-sm-6 col-lg-4 col-xl-3 repuesto-item"
                  data-nombre="{{ \Illuminate\Support\Str::lower($repuesto->nombre) }}"
-                 data-categoria="{{ \Illuminate\Support\Str::lower($repuesto->categoria->nombre ?? '') }}">
+                 data-categoria="{{ \Illuminate\Support\Str::lower($repuesto->categoria->nombre ?? '') }}"
+                 data-motos="{{ $repuesto->marcas->map(fn ($marca) => \Illuminate\Support\Str::lower($marca->nombre))->implode('|') }}">
                 <article class="card card-cm h-100">
                     <div class="card-img-wrap">
-                        @if ($repuesto->foto)
-                            <img src="{{ $repuesto->foto }}" alt="{{ $repuesto->nombre }}" loading="lazy">
+                        @if ($repuesto->imagen)
+                            <img src="{{ $repuesto->imagen }}" alt="{{ $repuesto->nombre }}" loading="lazy">
                         @else
                             @php
                                 $catClave = \Illuminate\Support\Str::lower($repuesto->categoria->nombre ?? '');
@@ -189,6 +201,7 @@
         (function () {
             const buscador = document.getElementById('buscador');
             const filtro = document.getElementById('filtroCategoria');
+            const filtroMoto = document.getElementById('filtroMoto');
             const contador = document.getElementById('contadorResultados');
             const vacio = document.getElementById('sinResultados');
             const items = Array.from(document.querySelectorAll('.repuesto-item'));
@@ -200,12 +213,15 @@
             function aplicarFiltros() {
                 const texto = buscador.value.trim().toLowerCase();
                 const categoria = filtro.value;
+                const moto = filtroMoto ? filtroMoto.value : '';
                 let visibles = 0;
 
                 items.forEach(function (item) {
                     const coincideTexto = item.dataset.nombre.includes(texto);
                     const coincideCategoria = !categoria || item.dataset.categoria === categoria;
-                    const visible = coincideTexto && coincideCategoria;
+                    const motos = (item.dataset.motos || '').split('|');
+                    const coincideMoto = !moto || motos.includes(moto);
+                    const visible = coincideTexto && coincideCategoria && coincideMoto;
 
                     item.classList.toggle('d-none', !visible);
 
@@ -225,6 +241,9 @@
 
             buscador.addEventListener('input', aplicarFiltros);
             filtro.addEventListener('change', aplicarFiltros);
+            if (filtroMoto) {
+                filtroMoto.addEventListener('change', aplicarFiltros);
+            }
             aplicarFiltros();
         })();
     </script>

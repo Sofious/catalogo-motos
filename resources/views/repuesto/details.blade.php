@@ -12,8 +12,8 @@
     <div class="card card-cm overflow-hidden mb-4">
         <div class="row g-0">
             <div class="col-md-5 detail-media">
-                @if ($repuesto->foto)
-                    <img src="{{ $repuesto->foto }}" alt="{{ $repuesto->nombre }}">
+                @if ($repuesto->imagen)
+                    <img src="{{ $repuesto->imagen }}" alt="{{ $repuesto->nombre }}">
                 @else
                     <div class="placeholder-img">
                         <i class="bi bi-gear"></i>

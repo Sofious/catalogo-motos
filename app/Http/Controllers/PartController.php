@@ -12,7 +12,13 @@ class PartController extends Controller
     {
         $repuestos = Part::with('categoria', 'marcas')->get();
 
-        return view('repuesto.index', compact('repuestos'));
+        $motosCompatibles = $repuestos
+            ->flatMap(fn (Part $repuesto) => $repuesto->marcas->pluck('nombre'))
+            ->unique()
+            ->sort()
+            ->values();
+
+        return view('repuesto.index', compact('repuestos', 'motosCompatibles'));
     }
 
     public function create()

@@ -3,31 +3,31 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Catálogo de repuestos y accesorios para motocicletas.">
-    <title>@yield('titulo', 'Catálogo de repuestos') · Catálogo Motos</title>
+    <meta name="description" content="Catálogo de repuestos y accesorios para motocicletas de DUB Accessories Shop.">
+    <title>@yield('titulo', 'Catálogo de repuestos') · DUB Accessories Shop</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <style>
         :root,
         [data-bs-theme="dark"] {
-            --cm-fondo: #0b0b0c;
-            --cm-panel: #131313;
-            --cm-panel-2: #1a1a1a;
-            --cm-hueco: #0f0f10;
-            --cm-linea: rgba(255, 255, 255, .085);
-            --cm-linea-fuerte: rgba(255, 255, 255, .17);
-            --cm-texto: #ececec;
-            --cm-suave: #9d9d9d;
-            --cm-tenue: #6b6b6b;
-            --cm-oro: #c89b58;
-            --cm-oro-claro: #e0bb85;
-            --cm-cian: #43bdd6;
-            --cm-rojo: #e05a4f;
+            --cm-fondo: #080A0D;
+            --cm-panel: #101820;
+            --cm-panel-2: #16222C;
+            --cm-hueco: #0C1216;
+            --cm-linea: #263640;
+            --cm-linea-fuerte: #334854;
+            --cm-texto: #F2F3F4;
+            --cm-suave: #A0A8AF;
+            --cm-tenue: #6E7A83;
+            --cm-oro: #36B6D0;
+            --cm-oro-claro: #5FCBE0;
+            --cm-cian: #36B6D0;
+            --cm-rojo: #DC3545;
 
             --bs-body-bg: var(--cm-fondo);
             --bs-body-color: var(--cm-texto);
@@ -35,17 +35,17 @@
             --bs-tertiary-bg: var(--cm-panel);
             --bs-border-color: var(--cm-linea);
             --bs-emphasis-color: #fff;
-            --bs-link-color: var(--cm-oro-claro);
+            --bs-link-color: #36B6D0;
             --bs-link-hover-color: #fff;
-            --bs-body-font-family: 'Barlow Semi Condensed', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            --bs-border-radius: 4px;
-            --bs-border-radius-sm: 2px;
-            --bs-border-radius-lg: 6px;
+            --bs-body-font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --bs-border-radius: 8px;
+            --bs-border-radius-sm: 4px;
+            --bs-border-radius-lg: 10px;
         }
 
         body {
-            font-family: 'Barlow Semi Condensed', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            font-size: 1.02rem;
+            font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            font-size: 1rem;
             color: var(--cm-texto);
             background-color: var(--cm-fondo);
             min-height: 100vh;
@@ -59,9 +59,9 @@
 
         h1, h2, h3, h4, h5, h6,
         .h1, .h2, .h3, .h4, .h5, .h6 {
-            font-family: 'Barlow Semi Condensed', sans-serif;
-            font-weight: 600;
-            letter-spacing: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            letter-spacing: -.01em;
             color: #fff;
         }
 
@@ -70,15 +70,15 @@
         .hero-title,
         .page-title,
         .login-title {
-            font-family: 'Bebas Neue', 'Barlow Semi Condensed', sans-serif;
-            font-weight: 400;
-            letter-spacing: .015em;
-            line-height: .96;
+            font-family: 'Montserrat', 'Inter', sans-serif;
+            font-weight: 800;
+            letter-spacing: -.02em;
+            line-height: 1.04;
         }
 
         .hero-title {
-            font-size: clamp(2.7rem, 6.4vw, 4.4rem);
-            max-width: 18ch;
+            font-size: clamp(2.2rem, 5.2vw, 3.4rem);
+            max-width: 20ch;
         }
 
         .page-title {
@@ -96,24 +96,44 @@
         /* ---------- Barra de navegación ---------- */
         .navbar-cm {
             background: var(--cm-fondo);
-            border-bottom: 1px solid var(--cm-linea);
+            border-bottom: 1px solid rgba(54, 182, 208, .25);
         }
 
         .navbar-cm .navbar-brand {
-            font-family: 'Bebas Neue', sans-serif;
-            font-weight: 400;
-            font-size: 1.65rem;
-            letter-spacing: .05em;
-            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Montserrat', sans-serif;
             color: #fff;
         }
 
-        .brand-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+        .navbar-cm .brand-logo {
+            height: 56px;
+            width: auto;
+            flex-shrink: 0;
+        }
+
+        .navbar-cm .brand-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            line-height: 1;
+        }
+
+        .navbar-cm .brand-text strong {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: .02em;
+            text-transform: uppercase;
+            color: var(--cm-texto);
+        }
+
+        .navbar-cm .brand-text small {
+            font-size: .62rem;
+            font-weight: 500;
+            letter-spacing: .18em;
+            text-transform: uppercase;
             color: var(--cm-oro);
-            font-size: .95rem;
         }
 
         .avatar-cm {
@@ -139,7 +159,7 @@
 
         .navbar-cm .nav-link:hover,
         .navbar-cm .nav-link.active {
-            color: #fff;
+            color: var(--cm-oro);
         }
 
         .navbar-cm .navbar-toggler {
@@ -148,8 +168,8 @@
 
         /* ---------- Botones ---------- */
         .btn {
-            border-radius: 2px;
-            font-weight: 500;
+            border-radius: 6px;
+            font-weight: 600;
             letter-spacing: .01em;
         }
 
@@ -158,12 +178,12 @@
             --bs-btn-border-color: var(--cm-oro);
             --bs-btn-hover-bg: var(--cm-oro-claro);
             --bs-btn-hover-border-color: var(--cm-oro-claro);
-            --bs-btn-active-bg: #b78c4d;
-            --bs-btn-active-border-color: #b78c4d;
-            --bs-btn-color: #121008;
-            --bs-btn-hover-color: #121008;
-            --bs-btn-active-color: #121008;
-            --bs-btn-focus-shadow-rgb: 200, 155, 88;
+            --bs-btn-active-bg: #2A9EB8;
+            --bs-btn-active-border-color: #2A9EB8;
+            --bs-btn-color: #080A0D;
+            --bs-btn-hover-color: #080A0D;
+            --bs-btn-active-color: #080A0D;
+            --bs-btn-focus-shadow-rgb: 54, 182, 208;
         }
 
         .btn-outline-dark {
@@ -235,8 +255,9 @@
 
         .stat-inline .num {
             display: block;
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2.1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
             line-height: .95;
             color: var(--cm-oro);
         }
@@ -256,14 +277,15 @@
         /* ---------- Tarjetas ---------- */
         .card-cm {
             border: 1px solid var(--cm-linea);
-            border-radius: 3px;
+            border-radius: 8px;
             background: var(--cm-panel);
-            box-shadow: none;
-            transition: border-color .15s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+            transition: border-color .2s ease, transform .2s ease;
         }
 
         .repuesto-item .card-cm:hover {
-            border-color: rgba(200, 155, 88, .5);
+            border-color: rgba(54, 182, 208, .55);
+            transform: translateY(-2px);
         }
 
         .card-img-wrap {
@@ -366,18 +388,18 @@
         }
 
         .card-title-cm {
-            font-family: 'Barlow Semi Condensed', sans-serif;
-            font-size: 1.06rem;
-            font-weight: 600;
-            line-height: 1.25;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            line-height: 1.3;
             color: #fff;
         }
 
         .price-cm {
-            font-family: 'Barlow Semi Condensed', sans-serif;
-            color: #fff;
-            font-weight: 700;
-            font-size: 1.18rem;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--cm-oro);
+            font-weight: 800;
+            font-size: 1.15rem;
             line-height: 1.1;
         }
 
@@ -422,7 +444,7 @@
             background-color: var(--cm-hueco);
             border-color: var(--cm-oro);
             color: #fff;
-            box-shadow: 0 0 0 .16rem rgba(200, 155, 88, .16);
+            box-shadow: 0 0 0 .16rem rgba(54, 182, 208, .18);
         }
 
         .form-select option {
@@ -448,7 +470,7 @@
 
         .form-check-input:focus {
             border-color: var(--cm-oro);
-            box-shadow: 0 0 0 .16rem rgba(200, 155, 88, .18);
+            box-shadow: 0 0 0 .16rem rgba(54, 182, 208, .2);
         }
 
         .form-check-label {
@@ -487,8 +509,8 @@
         }
 
         .alert-warning {
-            background: rgba(200, 155, 88, .08);
-            border-color: rgba(200, 155, 88, .33);
+            background: rgba(54, 182, 208, .08);
+            border-color: rgba(54, 182, 208, .33);
             color: #e6c994;
         }
 
@@ -512,7 +534,7 @@
 
         .dropdown-item:hover,
         .dropdown-item:focus {
-            background: rgba(200, 155, 88, .1);
+            background: rgba(54, 182, 208, .1);
             color: #fff;
         }
 
@@ -577,7 +599,7 @@
             --bs-table-bg: transparent;
             --bs-table-color: var(--cm-texto);
             --bs-table-border-color: var(--cm-linea);
-            --bs-table-hover-bg: rgba(200, 155, 88, .05);
+            --bs-table-hover-bg: rgba(54, 182, 208, .05);
             --bs-table-hover-color: #fff;
         }
 
@@ -625,14 +647,38 @@
 
         /* ---------- Pie ---------- */
         .footer-cm {
-            background: #08080a;
-            border-top: 1px solid var(--cm-linea);
-            color: var(--cm-tenue);
+            background: var(--cm-fondo);
+            border-top: 2px solid var(--cm-oro);
+            color: var(--cm-suave);
+        }
+
+        .footer-brand {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: .02em;
+            color: var(--cm-texto);
+        }
+
+        .footer-brand small {
+            font-size: .62rem;
+            font-weight: 500;
+            letter-spacing: .18em;
+            color: var(--cm-oro);
         }
 
         ::selection {
-            background: rgba(200, 155, 88, .35);
+            background: rgba(54, 182, 208, .35);
             color: #fff;
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-cm .brand-logo {
+                height: 46px;
+            }
+
+            .navbar-cm .brand-text {
+                display: none;
+            }
         }
 
         @media (max-width: 575.98px) {
@@ -662,9 +708,12 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark navbar-cm sticky-top">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('repuesto.index') }}">
-                <span class="brand-icon"><i class="bi bi-gear-wide-connected"></i></span>
-                <span>Catálogo <span class="text-oro">Motos</span></span>
+            <a class="navbar-brand" href="{{ route('repuesto.index') }}">
+                <img class="brand-logo" src="{{ asset('img/logo/dub-logo.png') }}" alt="DUB Accessories Shop">
+                <span class="brand-text">
+                    <strong>DUB</strong>
+                    <small>Accessories Shop</small>
+                </span>
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal"
@@ -743,8 +792,8 @@
 
     <footer class="footer-cm mt-auto py-4">
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-            <span class="small">© {{ date('Y') }} Catálogo Motos · Repuestos y accesorios</span>
-            <span class="small"><i class="bi bi-geo-alt me-1"></i> Honduras</span>
+            <span class="footer-brand">DUB <small>ACCESSORIES SHOP</small></span>
+            <span class="small">© {{ date('Y') }} DUB Accessories Shop · Repuestos y accesorios · Honduras</span>
         </div>
     </footer>
 
