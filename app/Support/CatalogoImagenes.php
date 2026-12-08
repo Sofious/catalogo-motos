@@ -15,7 +15,7 @@ class CatalogoImagenes
         ['tornasol', 'Protectores/protectores-tornasol.jpg'],
         ['protector de tablero', 'Protectores/protector-tablero.jpg'],
         ['protector tablero', 'Protectores/protector-tablero.jpg'],
-        ['protector de rayos', 'Accesario-Personalización/Protector-Rayos.png'],
+        ['protector de rayos', 'Accesario-Personalizacion/Protector-Rayos.png'],
         ['protector radiador', 'Protectores/protector-radiador.jpg'],
         ['protectores laterales', 'Protectores/protectores-laterales-radiador.jpg'],
         ['protector laterales', 'Protectores/protectores-laterales-radiador.jpg'],
@@ -32,27 +32,27 @@ class CatalogoImagenes
         ['cubre cadena', 'Protectores/cubre-cadena.jpg'],
         ['protector cadena', 'Protectores/cubre-cadena.jpg'],
         ['protector filtro aceite', 'Protectores/protector-filtro-aceite.jpg'],
-        ['protector de tanque', 'Accesario-Personalización/Protector-Tanque.png'],
-        ['protector tanque', 'Accesario-Personalización/Protector-Tanque.png'],
-        ['retrovisor', 'Accesario-Personalización/Retrovisores-Deportivos.png'],
-        ['cubre puno', 'Accesario-Personalización/Cubre-Puños.png'],
-        ['cubre asiento', 'Accesario-Personalización/Cubre-Asiento-Antideslizante.png'],
-        ['slider', 'Accesario-Personalización/Sliders.png'],
-        ['pastilla', 'Frenos-Suspensión-Ruedas/Pastillas-freno.png'],
-        ['zapata', 'Frenos-Suspensión-Ruedas/Zapata-Trasera.png'],
-        ['amortiguador', 'Frenos-Suspensión-Ruedas/Amortiguador-Trasero.png'],
-        ['disco de freno', 'Frenos-Suspensión-Ruedas/Disco-Freno.png'],
-        ['kit de arrastre', 'Motor-Transmisión/Kit-de-Arrastre.png'],
-        ['clutch', 'Motor-Transmisión/Disco-clutch.png'],
+        ['protector de tanque', 'Accesario-Personalizacion/Protector-Tanque.png'],
+        ['protector tanque', 'Accesario-Personalizacion/Protector-Tanque.png'],
+        ['retrovisor', 'Accesario-Personalizacion/Retrovisores-Deportivos.png'],
+        ['cubre puno', 'Accesario-Personalizacion/Cubre-Punos.png'],
+        ['cubre asiento', 'Accesario-Personalizacion/Cubre-Asiento-Antideslizante.png'],
+        ['slider', 'Accesario-Personalizacion/Sliders.png'],
+        ['pastilla', 'Frenos-Suspension-Ruedas/Pastillas-freno.png'],
+        ['zapata', 'Frenos-Suspension-Ruedas/Zapata-Trasera.png'],
+        ['amortiguador', 'Frenos-Suspension-Ruedas/Amortiguador-Trasero.png'],
+        ['disco de freno', 'Frenos-Suspension-Ruedas/Disco-Freno.png'],
+        ['kit de arrastre', 'Motor-Transmision/Kit-de-Arrastre.png'],
+        ['clutch', 'Motor-Transmision/Disco-clutch.png'],
         ['filtro de aire', 'Performance/Filtro-Aire-AltoFlujo.png'],
         ['bobina', 'Performance/Bobina-Ignicion.png'],
         ['levas', 'Performance/Levas-Abatibles-Aluminio.png'],
-        ['bateria', 'Motor-Transmisión/Bateria-Gel-12v.png'],
-        ['rectificador', 'Sistema-Electrico-Iluminación/Rectificador-Voltaje.png'],
-        ['cdi', 'Sistema-Electrico-Iluminación/CDI-Box.png'],
-        ['foco', 'Sistema-Electrico-Iluminación/Foco-Principal-H4.png'],
-        ['direccional', 'Sistema-Electrico-Iluminación/Luces-Direccionales.png'],
-        ['explorador', 'Sistema-Electrico-Iluminación/Exploradores-Ojo-de-Angel.png'],
+        ['bateria', 'Motor-Transmision/Bateria-Gel-12v.png'],
+        ['rectificador', 'Sistema-Electrico-Iluminacion/Rectificador-Voltaje.png'],
+        ['cdi', 'Sistema-Electrico-Iluminacion/CDI-Box.png'],
+        ['foco', 'Sistema-Electrico-Iluminacion/Foco-Principal-H4.png'],
+        ['direccional', 'Sistema-Electrico-Iluminacion/Luces-Direccionales.png'],
+        ['explorador', 'Sistema-Electrico-Iluminacion/Exploradores-Ojo-de-Angel.png'],
     ];
 
     public static function para(?string $nombre): ?string
@@ -65,8 +65,8 @@ class CatalogoImagenes
 
         if (str_contains($clave, 'calcomania')) {
             return self::url(str_contains($clave, 'xtz')
-                ? 'Accesario-Personalización/kit-calcamonia-Yamaha-XTZ150.png'
-                : 'Accesario-Personalización/kit-Calcamonia-Yamaha-R15.png');
+                ? 'Accesario-Personalizacion/kit-calcamonia-Yamaha-XTZ150.png'
+                : 'Accesario-Personalizacion/kit-Calcamonia-Yamaha-R15.png');
         }
 
         if (str_contains($clave, 'llanta')) {
@@ -76,13 +76,13 @@ class CatalogoImagenes
                 default => 'Llanta-Sport.png',
             };
 
-            return self::url('Frenos-Suspensión-Ruedas/' . $archivo);
+            return self::url('Frenos-Suspension-Ruedas/' . $archivo);
         }
 
         if (str_contains($clave, 'bujia')) {
             return self::url(str_contains($clave, 'iridium')
                 ? 'Performance/Bujia-Iridium.png'
-                : 'Motor-Transmisión/Bujia-C7HSA.png');
+                : 'Motor-Transmision/Bujia-C7HSA.png');
         }
 
         if (str_contains($clave, 'carburador')) {
@@ -99,7 +99,7 @@ class CatalogoImagenes
 
         // "Protector filtro aceite" no debe tomar la foto del filtro de aceite.
         if (! str_contains($clave, 'protector') && preg_match('/filtro\s+(de\s+)?aceite/', $clave)) {
-            return self::url('Motor-Transmisión/Filtro-de-aceite.png');
+            return self::url('Motor-Transmision/Filtro-de-aceite.png');
         }
 
         // "Cubre cadena" es una cubierta, no una cadena de transmisión.

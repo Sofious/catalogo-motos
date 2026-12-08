@@ -15,6 +15,10 @@
     ],
     "routes": [
         {
+            "src": "/img/(.*)",
+            "dest": "/public/img/$1"
+        },
+        {
             "src": "/build/assets/(.*)",
             "dest": "/public/build/assets/$1"
         },
